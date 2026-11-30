@@ -1,34 +1,55 @@
-import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
+import { Container } from "@/components/container";
+import { FeatureCard } from "@/components/feature-card";
 import { LinkButton } from "@/components/ui/button";
+
+const teams = [
+  {
+    title: "Operations",
+    description:
+      "Answers policy questions and files requests from any channel.",
+  },
+  {
+    title: "Finance",
+    description:
+      "Explains invoices and expense rules, and tracks what needs approval.",
+  },
+  {
+    title: "Support",
+    description:
+      "Drafts replies from the knowledge base, with sources, for a person to send.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="flex items-center justify-between border-b px-6 py-4">
-        <span className="text-lg font-semibold">WorkBot</span>
-        <Link
-          href="/settings"
-          className="text-sm text-muted-foreground hover:text-foreground"
-        >
-          Settings
-        </Link>
-      </header>
-
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 px-6 py-16">
-        <h1 className="text-4xl font-semibold tracking-tight">WorkBot</h1>
-        <p className="text-lg text-muted-foreground">
-          WorkBot is an enterprise workflow platform. It takes the repetitive
-          work a team does by hand and turns it into workflows that agents run,
-          with people approving the steps that matter.
+    <Container className="py-24">
+      <section className="max-w-2xl">
+        <h1 className="text-5xl font-semibold tracking-tight text-balance">
+          An assistant for the teams that keep a company running
+        </h1>
+        <p className="mt-6 text-lg text-muted-foreground">
+          WorkBot answers questions, files requests and runs workflows for
+          operations, finance and support teams, and for the customers they
+          serve.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <LinkButton href="/settings">Settings</LinkButton>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <LinkButton href="/settings">
+            Open settings
+            <ArrowRight />
+          </LinkButton>
           <LinkButton href="/api/health" variant="outline">
             Health check
           </LinkButton>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="mt-20 grid gap-4 sm:grid-cols-3">
+        {teams.map((team) => (
+          <FeatureCard key={team.title} {...team} />
+        ))}
+      </section>
+    </Container>
   );
 }
