@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <Container className="py-24">
       <section className="max-w-2xl">
-        <h1 className="text-5xl font-semibold tracking-tight text-balance">
+        <h1 className="text-3xl font-semibold tracking-tight text-balance wrap-break-word sm:text-5xl">
           An assistant for the teams that keep a company running
         </h1>
         <p className="mt-6 text-lg text-muted-foreground">

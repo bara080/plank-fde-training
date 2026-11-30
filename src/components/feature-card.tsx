@@ -15,7 +15,7 @@ export function FeatureCard({ title, description }: FeatureCardProps) {
     <Card>
       <CardHeader>
         <CardTitle>
-          <h3>{title}</h3>
+          <h2>{title}</h2>
         </CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
