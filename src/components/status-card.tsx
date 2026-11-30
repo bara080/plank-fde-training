@@ -35,11 +35,11 @@ export function StatusCard({
         {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
       <CardContent>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-2">
+        <dl className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-[auto_1fr]">
           {items.map((item) => (
             <div key={item.label} className="contents">
               <dt className="text-muted-foreground">{item.label}</dt>
-              <dd className="font-mono">{item.value}</dd>
+              <dd className="font-mono wrap-anywhere">{item.value}</dd>
             </div>
           ))}
         </dl>
