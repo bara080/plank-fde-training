@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Container } from "@/components/container";
 import { StatusCard } from "@/components/status-card";
 import { commit, env } from "@/lib/config";
 
@@ -8,18 +9,17 @@ export const metadata: Metadata = {
 };
 
 export default function SettingsPage() {
-  const items = [
-    { label: "Environment", value: env },
-    { label: "Commit", value: commit },
-  ];
-
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <StatusCard
-        title="Settings"
-        description="The deployment this page is served from."
-        items={items}
-      />
-    </main>
+    <Container className="py-16">
+      <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
+      <div className="mt-8">
+        <StatusCard
+          title="Deployment"
+          badge={env}
+          description="The environment this instance runs in and the commit it serves."
+          items={[{ label: "Commit", value: commit }]}
+        />
+      </div>
+    </Container>
   );
 }

@@ -14,32 +14,32 @@ export type StatusItem = {
 
 type StatusCardProps = {
   title: string;
+  badge?: string;
   description?: string;
   items: StatusItem[];
 };
 
-export function StatusCard({ title, description, items }: StatusCardProps) {
+export function StatusCard({
+  title,
+  badge,
+  description,
+  items,
+}: StatusCardProps) {
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-xl">
       <CardHeader>
-        <CardTitle>
-          <h1>{title}</h1>
+        <CardTitle className="flex items-center gap-2">
+          <h2>{title}</h2>
+          {badge && <Badge variant="secondary">{badge}</Badge>}
         </CardTitle>
         {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
       <CardContent>
-        <dl className="divide-y">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-2">
           {items.map((item) => (
-            <div
-              key={item.label}
-              className="flex items-center justify-between py-3"
-            >
-              <dt className="text-sm text-muted-foreground">{item.label}</dt>
-              <dd>
-                <Badge variant="secondary" className="font-mono">
-                  {item.value}
-                </Badge>
-              </dd>
+            <div key={item.label} className="contents">
+              <dt className="text-muted-foreground">{item.label}</dt>
+              <dd className="font-mono">{item.value}</dd>
             </div>
           ))}
         </dl>
